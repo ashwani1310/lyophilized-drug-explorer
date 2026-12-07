@@ -1,0 +1,8 @@
+beautifulsoup4
+dash>=2.11
+dash-bootstrap-components
+pandas
+plotly
+pymongo
+requests
+xmltodict

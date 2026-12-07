@@ -18,6 +18,7 @@ from pymongo import (
 )
 from pymongo.errors import (
     ConnectionFailure,
+    ServerSelectionTimeoutError,
     PyMongoError,
     BulkWriteError,
 )
@@ -112,7 +113,7 @@ class DatabaseConnection(object):
                     self._db_client = MongoClient(config.get("db_host") or "localhost",
                                                 config.get("db_port") or 27017,
                                                 serverSelectionTimeoutMS = 10000)
-            except errors.ServerSelectionTimeoutError as connection_error:
+            except ServerSelectionTimeoutError as connection_error:
                 raise connection_error
             except Exception as exception:
                 if retry > MAX_RETRIES:

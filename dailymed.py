@@ -12,17 +12,9 @@
 
 import json
 import xmltodict
-import datetime
-import requests
 import logger as log
-from pymongo import (
-    MongoClient
-)
 from bs4 import (
     BeautifulSoup
-)
-from download_drugs_data import (
-    DownloadDrugsData
 )
 from database import (
     DrugsMetaCollection,
@@ -61,7 +53,7 @@ class DailyMed(object):
             self._ingredients_db_obj = IngredientsCollection()
         return self._ingredients_db_obj
 
-     @property
+    @property
     def lyophilized_db_obj(self):
         if not self._lyophilized_db_obj:
             self._lyophilized_db_obj = LyophilizedCollection()

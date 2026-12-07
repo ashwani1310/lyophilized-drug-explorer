@@ -1,18 +1,13 @@
-import sys
-print(sys.executable)
 import plotly.express as px
-import pandas as pd
 import dash_bootstrap_components as dbc # Dash Bootstrap components
 from dash import (
     Dash, 
     html, 
-    dcc,
-    exceptions
+    dcc
 )
 from dash.dependencies import (
     Input, 
-    Output, 
-    State
+    Output
 )
 from dash.exceptions import PreventUpdate
 from ui_data import (
@@ -432,4 +427,4 @@ def display_timeseries_graph(inactive_time_series_dropdown, year_range):
 # Call app server
 if __name__ == '__main__':
     # set debug to false when deploying app
-    app.run_server(debug=False, port=8050)
+    app.run(debug=False, port=8050)

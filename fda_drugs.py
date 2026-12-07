@@ -13,16 +13,11 @@
 import json
 import datetime
 import logger as log
-from pymongo import (
-    MongoClient
-)
 from download_drugs_data import (
     DownloadDrugsData
 )
 from database import (
-    DrugsMetaCollection,
-    IngredientsCollection,
-    LyophilizedCollection
+    IngredientsCollection
 )
 
 class DrugsMeta(object):
